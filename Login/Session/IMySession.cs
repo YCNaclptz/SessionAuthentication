@@ -8,6 +8,6 @@ namespace Login.Session;
 public interface IMySession
 {
     string? GetString(string key);
-    void InitializeSession(IMemoryCache cache, HttpContext httpContext);
+    void InitializeSession(IMemoryCache cache, string sessionId);
     void SetString(string key, string value);
 }

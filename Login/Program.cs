@@ -1,5 +1,6 @@
 using BLL;
 using DAL;
+using Login.Authentication;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,7 +10,13 @@ builder.Services.AddControllers();
 builder.Services.AddBllServices(builder.Configuration);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-
+builder.Services.AddAuthentication(config =>
+{
+    config.AddScheme<CookieAuthentication>("Session", "Session");
+    config.DefaultAuthenticateScheme = "Session";
+    config.DefaultForbidScheme = "Session";
+    config.DefaultChallengeScheme = "Session";
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

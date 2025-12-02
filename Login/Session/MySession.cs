@@ -15,16 +15,10 @@ public class MySession : IMySession
     private HttpContext _context;
     private string? _sessionId;
 
-    public void InitializeSession(IMemoryCache cache, HttpContext httpContext)
+    public void InitializeSession(IMemoryCache cache, string sessionId)
     {
         _cache = cache;
-        _context = httpContext;
-        _sessionId = _context.Request.Cookies[".AspNetCore.Session"];
-        if (string.IsNullOrEmpty(_sessionId))
-        {
-            _sessionId = Guid.NewGuid().ToString();
-            _context.Response.Cookies.Append(".AspNetCore.Session", _sessionId);
-        }
+        _sessionId = sessionId;
     }
     public string? GetString(string key)
     {
@@ -41,7 +35,6 @@ public class MySession : IMySession
     }
     public void SetString(string key, string value)
     {
-        if (_sessionId == null) return;
         var hasValue = _cache.TryGetValue(_sessionId, out Dictionary<string, string> dict);
         if (hasValue)
         {
