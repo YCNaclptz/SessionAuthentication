@@ -16,10 +16,10 @@ public class LoginBll
             .FirstOrDefault(u => u.UserId == userId && u.Password == password);
         return user;
     }
-    public List<Authentication> GetUserAuthentications(int userId)
+    public List<Authorization> GetUserAuthorizations(string userId)
     {
         var user = dbContext.Users
-            .Where(u => u.Id == userId)
+            .Where(u => u.UserId == userId)
             .SelectMany(u => u.Authentications)
             .ToList();
         return user;

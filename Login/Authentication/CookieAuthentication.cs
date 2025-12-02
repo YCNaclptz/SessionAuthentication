@@ -1,4 +1,3 @@
-
 using System.Security.Claims;
 using Login.Session;
 using Microsoft.AspNetCore.Authentication;
@@ -20,10 +19,10 @@ public class CookieAuthentication : IAuthenticationHandler
     }
     public Task<AuthenticateResult> AuthenticateAsync()
     {
-        if (_cache.TryGetValue(_sessionId, out var value))
+        if (_cache.TryGetValue(_sessionId, out Dictionary<string, string> value))
         {
             _cache.Set(_sessionId, value, TimeSpan.FromMinutes(20));
-            _mySession.InitializeSession(_cache, _sessionId);
+            _mySession.InitializeSession( _sessionId);
             _context.Items["Session"] = _mySession;
 
             ClaimsIdentity identity = new ClaimsIdentity("Id");
@@ -38,12 +37,14 @@ public class CookieAuthentication : IAuthenticationHandler
 
     public Task ChallengeAsync(AuthenticationProperties? properties)
     {
-        throw new NotImplementedException();
+        _context.Response.StatusCode = 401;
+        return Task.CompletedTask;
     }
 
     public Task ForbidAsync(AuthenticationProperties? properties)
     {
-        throw new NotImplementedException();
+        _context.Response.StatusCode = 403;
+        return Task.CompletedTask;
     }
 
     public Task InitializeAsync(AuthenticationScheme scheme, HttpContext context)
@@ -51,7 +52,7 @@ public class CookieAuthentication : IAuthenticationHandler
         this._scheme = scheme;
         this._context = context;
 
-        if (!TryGetSessionCookie(out string id) || _cache.TryGetValue(id, out var dict))
+        if (!TryGetSessionCookie(out string id) || !_cache.TryGetValue(id, out var dict))
         {
             var sessionId = Guid.NewGuid().ToString();
             _sessionId = sessionId;

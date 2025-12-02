@@ -1,6 +1,6 @@
 namespace Models;
 
-public class Authentication: BaseModel
+public class Authorization: BaseModel
 {
     public string AuthenticationId { get; set; }
     public string Action { get; set; }

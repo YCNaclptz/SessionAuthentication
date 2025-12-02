@@ -12,12 +12,13 @@ namespace Login.Session;
 public class MySession : IMySession
 {
     private IMemoryCache _cache;
-    private HttpContext _context;
     private string? _sessionId;
-
-    public void InitializeSession(IMemoryCache cache, string sessionId)
+    public MySession(IMemoryCache cache)
     {
         _cache = cache;
+    }
+    public void InitializeSession(string sessionId)
+    {
         _sessionId = sessionId;
     }
     public string? GetString(string key)

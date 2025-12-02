@@ -6,7 +6,7 @@ namespace DAL;
 public class LoginDbContext: DbContext
 {
     public DbSet<User> Users { get; set; }
-    public DbSet<Authentication> Authentications { get; set; }
+    public DbSet<Authorization> Authentications { get; set; }
 
     public LoginDbContext(DbContextOptions options) : base(options)
     {
@@ -41,7 +41,7 @@ public class LoginDbContext: DbContext
                 .UsingEntity<Dictionary<string, object>>(
                     "UserAuthentication",
                     j => j
-                        .HasOne<Authentication>()
+                        .HasOne<Authorization>()
                         .WithMany()
                         .HasForeignKey("AuthenticationId")
                         .HasConstraintName("FK_UserAuthentication_Authentication")
@@ -55,7 +55,7 @@ public class LoginDbContext: DbContext
         });
 
         // 配置 Authentication 實體
-        modelBuilder.Entity<Authentication>(entity =>
+        modelBuilder.Entity<Authorization>(entity =>
         {
             // 配置繼承的 Id 欄位為自動增長
             entity.Property(a => a.Id)
@@ -98,26 +98,26 @@ public class LoginDbContext: DbContext
         );
 
         // 種子資料 - Authentications
-        modelBuilder.Entity<Authentication>().HasData(
-            new Authentication
+        modelBuilder.Entity<Authorization>().HasData(
+            new Authorization
             {
                 Id = 1,
                 AuthenticationId = "auth001",
                 Action = "Read"
             },
-            new Authentication
+            new Authorization
             {
                 Id = 2,
                 AuthenticationId = "auth002",
                 Action = "Write"
             },
-            new Authentication
+            new Authorization
             {
                 Id = 3,
                 AuthenticationId = "auth003",
                 Action = "Delete"
             },
-            new Authentication
+            new Authorization
             {
                 Id = 4,
                 AuthenticationId = "auth004",
