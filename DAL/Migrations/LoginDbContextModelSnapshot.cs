@@ -21,7 +21,7 @@ namespace DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Models.Authentication", b =>
+            modelBuilder.Entity("Models.Authorization", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -47,26 +47,32 @@ namespace DAL.Migrations
                         new
                         {
                             Id = 1,
-                            Action = "Read",
+                            Action = "/Read",
                             AuthenticationId = "auth001"
                         },
                         new
                         {
                             Id = 2,
-                            Action = "Write",
+                            Action = "/Write",
                             AuthenticationId = "auth002"
                         },
                         new
                         {
                             Id = 3,
-                            Action = "Delete",
+                            Action = "/Delete",
                             AuthenticationId = "auth003"
                         },
                         new
                         {
                             Id = 4,
-                            Action = "Admin",
+                            Action = "/Admin",
                             AuthenticationId = "auth004"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Action = "/Weatherforecast",
+                            AuthenticationId = "auth005"
                         });
                 });
 
@@ -168,14 +174,14 @@ namespace DAL.Migrations
                         },
                         new
                         {
-                            AuthenticationId = 1,
-                            UserId = 3
+                            AuthenticationId = 5,
+                            UserId = 1
                         });
                 });
 
             modelBuilder.Entity("UserAuthentication", b =>
                 {
-                    b.HasOne("Models.Authentication", null)
+                    b.HasOne("Models.Authorization", null)
                         .WithMany()
                         .HasForeignKey("AuthenticationId")
                         .OnDelete(DeleteBehavior.Cascade)

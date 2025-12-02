@@ -103,25 +103,32 @@ public class LoginDbContext: DbContext
             {
                 Id = 1,
                 AuthenticationId = "auth001",
-                Action = "Read"
+                Action = "/Read"
             },
             new Authorization
             {
                 Id = 2,
                 AuthenticationId = "auth002",
-                Action = "Write"
+                Action = "/Write"
             },
             new Authorization
             {
                 Id = 3,
                 AuthenticationId = "auth003",
-                Action = "Delete"
+                Action = "/Delete"
             },
             new Authorization
             {
                 Id = 4,
                 AuthenticationId = "auth004",
-                Action = "Admin"
+                Action = "/Admin"
+            },
+
+            new Authorization
+            {
+                Id = 5,
+                AuthenticationId = "auth005",
+                Action = "/Weatherforecast"
             }
         );
 
@@ -132,8 +139,8 @@ public class LoginDbContext: DbContext
             new { UserId = 1, AuthenticationId = 3 },
             new { UserId = 1, AuthenticationId = 4 }, // 管理員有所有權限
             new { UserId = 2, AuthenticationId = 1 },
-            new { UserId = 2, AuthenticationId = 2 }, // user001 有讀寫權限
-            new { UserId = 3, AuthenticationId = 1 }  // user002 只有讀取權限
+            new { UserId = 2, AuthenticationId = 2 },
+            new { UserId = 1, AuthenticationId = 5 }
         );
 
         base.OnModelCreating(modelBuilder);
